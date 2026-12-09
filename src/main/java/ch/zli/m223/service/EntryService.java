@@ -1,3 +1,4 @@
+
 package ch.zli.m223.service;
 
 import java.util.List;
@@ -22,5 +23,24 @@ public class EntryService {
 
     public List<Entry> findAll() {
         return entryRepository.listAll();
+    }
+
+    @Transactional
+    public Entry updateEntry(Long id, Entry updatedEntry) {
+        Entry entry = entryRepository.findById(id);
+
+        if (entry == null) {
+            return null;
+        }
+
+        entry.setCheckIn(updatedEntry.getCheckIn());
+        entry.setCheckOut(updatedEntry.getCheckOut());
+
+        return entry;
+    }
+
+    @Transactional
+    public boolean deleteEntry(Long id) {
+        return entryRepository.deleteById(id);
     }
 }
