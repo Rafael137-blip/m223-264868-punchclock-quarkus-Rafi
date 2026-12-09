@@ -1,8 +1,10 @@
+
 package ch.zli.m223.controller;
 
 import java.util.List;
 
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -13,6 +15,7 @@ import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
+import ch.zli.m223.dto.EntryDTO;
 import ch.zli.m223.model.Entry;
 import ch.zli.m223.service.EntryService;
 
@@ -34,8 +37,12 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Creates a new entry.", description = "Creates a new entry and returns the newly added entry.")
-    public Entry create(Entry entry) {
-       return entryService.createEntry(entry);
-    }
+    public Entry create(@Valid EntryDTO entryDTO) {
+        Entry entry = new Entry();
 
+        entry.setCheckIn(entryDTO.getCheckIn());
+        entry.setCheckOut(entryDTO.getCheckOut());
+
+        return entryService.createEntry(entry);
+    }
 }
